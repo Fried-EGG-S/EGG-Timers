@@ -64,8 +64,15 @@ namespace FriedEGGS.Timers
             Reschedule();
         }
 
-        public void Increment(float amount, bool scaled = false) => Shift(-(scaled ? amount * SpeedMultiplier : amount));
-        public void Decrement(float amount, bool scaled = false) => Shift(scaled ? amount * SpeedMultiplier : amount);
+        // Seconds are the timer's own, the ones RemainingTime counts in. Scaled multiplies them by the speed first, so
+        // the change is in real seconds instead.
+        public void AddTime(float seconds, bool scaled = false) => Shift(scaled ? seconds * SpeedMultiplier : seconds);
+        public void RemoveTime(float seconds, bool scaled = false) => Shift(-(scaled ? seconds * SpeedMultiplier : seconds));
+
+        [Obsolete("Removes time, despite the name. Use RemoveTime.")]
+        public void Increment(float amount, bool scaled = false) => RemoveTime(amount, scaled);
+        [Obsolete("Adds time, despite the name. Use AddTime.")]
+        public void Decrement(float amount, bool scaled = false) => AddTime(amount, scaled);
 
         public void SetSpeedMultiplier(float multiplier)
         {
